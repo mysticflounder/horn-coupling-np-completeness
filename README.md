@@ -13,6 +13,10 @@ Anthropic). The referees of the audit were model agents, not human referees.
   `HornIndepMatching`, `HornIndepThreeVertex`, `HornIndepPaths` and `HornIndepAudit`. They
   import only Mathlib and use the namespace `ModularSchur.HornIndep`.
 - Finite checker: [scripts/check_horn_np_reduction.py](scripts/check_horn_np_reduction.py)
+- Archive: Zenodo, DOI [10.5281/zenodo.25421232](https://doi.org/10.5281/zenodo.25421232)
+  (all versions); release `v1.0.0` is
+  [10.5281/zenodo.25421233](https://doi.org/10.5281/zenodo.25421233). The archived `v1.0.0`
+  snapshot predates these DOI lines.
 
 ## Results
 
