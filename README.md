@@ -5,7 +5,9 @@ finite content of its constructions, an end-to-end finite checker, and the audit
 note, the Lean files, the checker and the audit were produced with AI assistance (Claude,
 Anthropic). The referees of the audit were model agents, not human referees.
 
-- Note: [paper/horn-np-complete-2026-12-18.md](paper/horn-np-complete-2026-12-18.md)
+- Note: [paper/horn-np-complete-2026-12-18.md](paper/horn-np-complete-2026-12-18.md) (source),
+  [.pdf](paper/horn-np-complete-2026-12-18.pdf) and [.tex](paper/horn-np-complete-2026-12-18.tex)
+  (both generated from the Markdown; see Provenance)
 - Audit report: [paper/skeptic-horn-np-complete-2026-12-18.md](paper/skeptic-horn-np-complete-2026-12-18.md)
 - Lean: [lean/ModularSchur/](lean/ModularSchur/), the modules `HornIndepCore`,
   `HornIndepMatching`, `HornIndepThreeVertex`, `HornIndepPaths` and `HornIndepAudit`. They
@@ -74,7 +76,10 @@ report pins the SHA-256 of the working copy of the note
 (`a957d964a3e28e0b6fbe3f1420a212f34061bf0339c02fdcb116cd591790e09a`), which is the
 third column of the note's row below. `lean/ModularSchur.lean` (the five imports),
 `lean/lake-manifest.json` and `lean/lakefile.toml` are written for this repository
-(same pinned Mathlib revision, package name `HornCoupling`).
+(same pinned Mathlib revision, package name `HornCoupling`). The `.tex` and `.pdf` of
+the note are generated during assembly from the Markdown note (pandoc 3.14, pdfTeX 3.141592653-2.6-1.40.29 (TeX Live 2026)); they are
+not in the working repository, and in them the relative links of the note are
+absolute links to this repository.
 
 | File | Copy | SHA-256 of the working copy (first 16 hex digits) | SHA-256 of the file here (first 16) |
 |---|---|---|---|
@@ -88,6 +93,8 @@ third column of the note's row below. `lean/ModularSchur.lean` (the five imports
 | `lean/ModularSchur/HornIndepAudit.lean` | identical | `161d39566fdba621…` | `161d39566fdba621…` |
 | `paper/horn-np-complete-2026-12-18.md` | links rewritten | `a957d964a3e28e0b…` | `bd9c741c01c832fd…` |
 | `paper/skeptic-horn-np-complete-2026-12-18.md` | links rewritten | `0473d64ef43530c2…` | `de28bcab327dd3ac…` |
+| `paper/horn-np-complete-2026-12-18.tex` | generated from the note | — | `ea8753bd5ff8e627…` |
+| `paper/horn-np-complete-2026-12-18.pdf` | generated from the note | — | `ae8ccd409ffb2996…` |
 
 ## License
 
