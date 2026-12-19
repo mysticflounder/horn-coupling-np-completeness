@@ -1,0 +1,14 @@
+cff-version: 1.2.0
+message: "If you use this work, please cite it as below."
+title: "Abstract three-axis Horn coupling is NP-complete on occurrence-simple alternating paths"
+authors:
+  - family-names: McKenna
+    given-names: Adam
+repository-code: "https://github.com/mysticflounder/horn-coupling-np-completeness"
+license: Apache-2.0
+keywords:
+  - Horn coupling
+  - NP-completeness
+  - Independent Set
+  - Lean 4
+type: software

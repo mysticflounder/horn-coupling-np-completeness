@@ -1,0 +1,32 @@
+name: Lean
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  build:
+    name: Build the five modules and print axioms
+    runs-on: ubuntu-latest
+    timeout-minutes: 60
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1
+        with:
+          persist-credentials: false
+      # Fetches the compiled Mathlib and builds the default target.
+      - uses: leanprover/lean-action@38fbc41a8c28c4cbaec22d7f7de508ec2e7c0dd9
+        with:
+          lake-package-directory: lean
+      - name: Print the axioms of the final statements and reject placeholders
+        working-directory: lean
+        run: |
+          lake env lean ModularSchur/HornIndepAudit.lean | tee axioms.txt
+          if grep -E 'sorryAx|ofReduceBool|trustCompiler' axioms.txt; then
+            echo "an audited declaration depends on a placeholder or native reduction" >&2
+            exit 1
+          fi

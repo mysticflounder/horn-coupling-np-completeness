@@ -1,0 +1,17 @@
+name = "HornCoupling"
+defaultTargets = ["HornIndep"]
+
+# The files do not use the module system, so Lake 5 (Lean v4.37) would warn once
+# per import of Mathlib; the warning is switched off, as in the source project.
+allowNonModules = true
+
+[[require]]
+name = "mathlib"
+scope = "leanprover-community"
+rev = "b19a33db3379b26e9dd8e640ee93c4f0548fca0a"
+
+# ModularSchur.lean imports the five modules, so building the library builds all of them,
+# including HornIndepAudit, which prints the axioms of the final statements.
+[[lean_lib]]
+name = "HornIndep"
+roots = ["ModularSchur"]
