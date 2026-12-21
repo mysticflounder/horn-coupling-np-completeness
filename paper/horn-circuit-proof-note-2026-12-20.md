@@ -78,12 +78,19 @@ constants 0 and 1, and gates AND, OR and NOT, with one designated output node; a
 feed any number of gates. The circuit is true on an assignment when its output node
 evaluates to 1. The
 *weight* of an input assignment is the number of inputs that are 1. The problem
-**WCS** is: given a Boolean circuit F with n inputs and an integer k, decide whether
+**WCS** is: given a Boolean circuit F with n inputs and a nonnegative integer k, decide whether
 some assignment of weight exactly k makes F true; the parameter is k. The class W[P] is
 the class of parameterized problems that are fixed-parameter reducible to WCS. A
 fixed-parameter reduction maps an instance with parameter κ to an instance whose
 parameter is at most a function of κ, in time f(κ) times a polynomial in the input
-size. Every reduction in this note runs in polynomial time. Fixed-parameter reductions compose: the
+size. Every reduction in §§1.3 to 6 of this note is a fixed-parameter reduction. The first
+conversion in the next paragraph, which adds k inputs, the construction I(C, k) of §4, whose
+output has size proportional to k + 1, and the reduction of §6, which applies that
+construction for every k, run in time polynomial in the input size and k; that is polynomial
+in the input size if k is written in unary or k is at most the input size. Every other
+reduction in §§1.3 to 6 runs in time polynomial in the input size. These statements about the
+reductions are **PROVEN (pen-and-paper)**, each where the reduction is given (§1.3 and §§2 to
+6). Fixed-parameter reductions compose: the
 parameter bounds compose, and so do the running times.
 
 Haak, Meier, Prakash and Rao B. V. [2, p. 40:2] write that W[P] is "the class of problems
@@ -562,20 +569,30 @@ in W[P] and the W[P]-hardness rest on the pen-and-paper proof.
 | Theorem (b): HG is W[P]-hard, with W[P] as defined in §1.3, already for g = 1 under restrictions 1 to 4 | PROVEN (pen-and-paper) | Lemma 5, §4, the Proposition of §5 |
 | §6: Hitting Set reduces to HG with d = k + 1 | PROVEN (pen-and-paper) for the reduction; the W[2]-completeness of Hitting Set is cited from [4] | §5 and Lemma 5 |
 | §1.3: the weight-exactly-k and weight-at-most-k versions of WCS reduce to each other | PROVEN (pen-and-paper) | §1.3 and Lemma 5 |
+| §1.3: every reduction in §§1.3 to 6 is a fixed-parameter reduction; the first conversion, the construction I(C, k) of §4 and the reduction of §6 run in time polynomial in the input size and k, every other reduction in §§1.3 to 6 in time polynomial in the input size | PROVEN (pen-and-paper) | §1.3 (the two conversions), §2 (the map to D), Lemma 5, the size statement of §4, the proof of Theorem (b), §6 |
 | Finite controls of §7: six input-fed circuits, k = 0, 1, 2 | EMPIRICALLY VERIFIED, scope as stated in §7 | the script of §7 |
 | The matching-cost identity, omission propagation, saving criterion and the unrestricted fan-out circuit reduction of §7 | PROVEN (Lean), core axioms only | `TauHornFormal.lean`, `TauHornReduction.lean`, `TauHornAudit.lean` |
 | Instances produced by modular Schur arithmetic | no claim | not addressed |
 
 Verification status. This note is a rewrite of the working document
 `horn-circuit-2026-12-14.md` (project-internal, not published here). It was audited on 2026-12-20 in
-three passes ([first](skeptic-horn-circuit-proof-note-2026-12-20.md),
+five passes ([first](skeptic-horn-circuit-proof-note-2026-12-20.md),
 [second](skeptic-horn-circuit-proof-note-2026-12-20-2.md),
-[third](skeptic-horn-circuit-proof-note-2026-12-20-3.md)). The first pass re-derived the
+[third](skeptic-horn-circuit-proof-note-2026-12-20-3.md),
+[fourth](skeptic-horn-circuit-proof-note-2026-12-20-4.md),
+[fifth](skeptic-horn-circuit-proof-note-2026-12-20-5.md)). The first pass re-derived the
 lemmas, the Proposition and Theorem (a) and (b) and found no mathematical defect; its
 findings and those of the second pass concerned wording and labels and were addressed
 in the note. The third pass certified the text with SHA-256
-`b58f871bde846855571b0843bb4840d137c199bfc0585583fb8d2f7b0b34915a`. The present text
-differs from that text only in this paragraph. The audits compared the description of the
+`b58f871bde846855571b0843bb4840d137c199bfc0585583fb8d2f7b0b34915a`. The fourth and the
+fifth pass were scoped to the passage of §1.3 on running times, which was rewritten after the
+third pass, and to the status-table row and the definition of WCS (a nonnegative integer k)
+that changed with it. The fourth pass certified the text with SHA-256
+`6edf9f68e6d5283092c64847244fb81b2b5136740baf06c4116d35aa0a24b2fe`; its observations led
+to the present wording. The fifth pass certified the text with SHA-256
+`49efe110c281b41268df0d2fad85ff0d30f539ab4e7f584264f74436266bdcfd`, with the non-blocking
+observation that §6 still speaks of an integer k for Hitting Set. The present text differs
+from that text only in this paragraph. The audits compared the description of the
 Lean files and of the checker with their sources, and they ran no Lean build; the axiom
 statement of §7 rests on `TauHornAudit.lean`. The earlier audits of the working document
 (2026-12-14 and 2026-12-19) do not cover this text.
