@@ -1,0 +1,19 @@
+{
+  "title": "Abstract three-axis Horn coupling: NP-completeness on occurrence-simple alternating paths and W[P]-completeness in support deficiency",
+  "upload_type": "publication",
+  "publication_type": "preprint",
+  "creators": [
+    {
+      "name": "McKenna, Adam"
+    }
+  ],
+  "license": "apache2.0",
+  "keywords": [
+    "Horn coupling",
+    "NP-completeness",
+    "W[P]-completeness",
+    "parameterized complexity",
+    "Independent Set",
+    "Lean 4"
+  ]
+}

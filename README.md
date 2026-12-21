@@ -102,9 +102,14 @@ W[P]-completeness proof note:
 
 Archive: Zenodo, DOI [10.5281/zenodo.25421232](https://doi.org/10.5281/zenodo.25421232)
 (all versions); release `v1.0.0` is
-[10.5281/zenodo.25421233](https://doi.org/10.5281/zenodo.25421233). The archived `v1.0.0`
-snapshot predates these DOI lines and contains the NP-completeness note only, not the W[P]
-proof note.
+[10.5281/zenodo.25421233](https://doi.org/10.5281/zenodo.25421233) and release `v1.1.0` is
+[10.5281/zenodo.25467879](https://doi.org/10.5281/zenodo.25467879). A version DOI identifies
+the snapshot of the whole repository, not one note. The archived `v1.0.0` snapshot predates
+these DOI lines and contains the NP-completeness note only, not the W[P] proof note; the
+archived `v1.1.0` snapshot contains both notes and predates the DOI line for `v1.1.0`.
+`.zenodo.json` holds the Zenodo metadata of a release (resource type Preprint); Zenodo uses it
+instead of `CITATION.cff` for the archive record, and `CITATION.cff` serves the citation box
+of this repository.
 
 ## NP-completeness note: results
 
