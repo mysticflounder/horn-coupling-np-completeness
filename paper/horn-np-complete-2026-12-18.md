@@ -68,7 +68,7 @@ claim the literal all-components reading.
   label* (restriction 6): an outer vertex. *Alternating* (restriction 1): along the path the
   outer vertices lie alternately in P and in Q; the end vertices of the path are outer.
 - *Paid matching defect* (restriction 8): defined in §1 for a fixed maximum support matching
-  M, as in the December note (project-internal, not published here) §2. The source says "designated" or
+  M, as in the [December note](horn-circuit-proof-note-2026-12-20.md) §2. The source says "designated" or
   "natural" matching. The note proves restriction 8 for one explicit matching M that is
   computable in polynomial time (§3). That is stronger than "for some M".
 
@@ -100,7 +100,7 @@ This is the definition of the December note, §1.
 *Dictionary to the August formulation* (used only to connect the sources; no step below uses
 it). The August documents maximize Σ x_w − Σ y_z over variables with
 x_a + x_b ≤ 1, x_w ≤ y_z and x_a + x_b ≤ 1 + y_z, one inequality per edge; the December note
-§2 reads x_w = 1 as an omitted outer vertex and y_z = 1 as a selected terminal. Given a 0/1 vector, put C = {w : x_w = 0} ∪ {z : y_z = 1}. The inequality of an
+§2 calls an outer vertex outside C omitted and a terminal in C selected, and here x_w = 1 is read as an omitted outer vertex and y_z = 1 as a selected terminal. Given a 0/1 vector, put C = {w : x_w = 0} ∪ {z : y_z = 1}. The inequality of an
 outer pair {a, b} fails at the vector when a, b ∉ C and holds when a or b is in C. The
 inequality of a support pair {w, z} fails when w, z ∉ C and holds otherwise. The inequality of
 a triple {a, b, z} fails when a, b, z ∉ C and holds otherwise. So when C is a cover the vector
@@ -375,9 +375,8 @@ do not build the instance. The original August checker sources are not in the re
   EPIA 2017, [arXiv:1705.05335](https://arxiv.org/abs/1705.05335), via Maximum Independent
   Set). The citations and their checking status are recorded in the findings note §5. This note
   makes no novelty claim; whether the restriction list is new is HEURISTIC (findings §5).
-- The December note (project-internal, not published here) proves W[P]-completeness in the support
-  deficiency for a different restricted class and cites the August NP-completeness theorem as
-  the earlier result. This note does not use or change it. The August W[2]-hardness argument is
+- The [December note](horn-circuit-proof-note-2026-12-20.md) proves W[P]-completeness in the support
+  deficiency for a different restricted class. This note does not use or change it. The August W[2]-hardness argument is
   not used; findings §3 records its open status.
 - In both constructions each vertex of G contributes one component of deficiency 1 and one
   M-unmatched outer vertex, so the total deficiency d equals |V| (Lemma 3.3(c)).

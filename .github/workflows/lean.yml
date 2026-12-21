@@ -11,7 +11,7 @@ permissions:
 
 jobs:
   build:
-    name: Build the five modules and print axioms
+    name: Build the nine modules and print axioms
     runs-on: ubuntu-latest
     timeout-minutes: 60
     steps:
@@ -25,8 +25,13 @@ jobs:
       - name: Print the axioms of the final statements and reject placeholders
         working-directory: lean
         run: |
+          set -o pipefail
           lake env lean ModularSchur/HornIndepAudit.lean | tee axioms.txt
-          if grep -E 'sorryAx|ofReduceBool|trustCompiler' axioms.txt; then
+          # TauHornAudit also fails by itself unless every constant of its three audited modules
+          # has core axioms only; the header line shows that its check ran.
+          lake env lean ModularSchur/TauHornAudit.lean | tee axioms-tau.txt
+          grep -q '^constants checked: ' axioms-tau.txt
+          if grep -E 'sorryAx|ofReduceBool|trustCompiler' axioms.txt axioms-tau.txt; then
             echo "an audited declaration depends on a placeholder or native reduction" >&2
             exit 1
           fi

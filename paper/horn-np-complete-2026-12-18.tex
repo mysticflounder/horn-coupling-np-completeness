@@ -215,11 +215,12 @@ claim the literal all-components reading.
   lie alternately in P and in Q; the end vertices of the path are outer.
 \item
   \emph{Paid matching defect} (restriction 8): defined in §1 for a fixed
-  maximum support matching M, as in the December note (project-internal,
-  not published here) §2. The source says ``designated'' or ``natural''
-  matching. The note proves restriction 8 for one explicit matching M
-  that is computable in polynomial time (§3). That is stronger than
-  ``for some M''.
+  maximum support matching M, as in the
+  \href{https://github.com/mysticflounder/horn-coupling-np-completeness/blob/main/paper/horn-circuit-proof-note-2026-12-20.md}{December
+  note} §2. The source says ``designated'' or ``natural'' matching. The
+  note proves restriction 8 for one explicit matching M that is
+  computable in polynomial time (§3). That is stronger than ``for some
+  M''.
 \end{itemize}
 
 The readings of ``support terminal'' and ``support component'' enlarge
@@ -259,16 +260,17 @@ is the definition of the December note, §1.
 \emph{Dictionary to the August formulation} (used only to connect the
 sources; no step below uses it). The August documents maximize Σ x\_w −
 Σ y\_z over variables with x\_a + x\_b ≤ 1, x\_w ≤ y\_z and x\_a + x\_b
-≤ 1 + y\_z, one inequality per edge; the December note §2 reads x\_w = 1
-as an omitted outer vertex and y\_z = 1 as a selected terminal. Given a
-0/1 vector, put C = \{w : x\_w = 0\} ∪ \{z : y\_z = 1\}. The inequality
-of an outer pair \{a, b\} fails at the vector when a, b ∉ C and holds
-when a or b is in C. The inequality of a support pair \{w, z\} fails
-when w, z ∉ C and holds otherwise. The inequality of a triple \{a, b,
-z\} fails when a, b, z ∉ C and holds otherwise. So when C is a cover the
-vector satisfies every inequality, and when C is not a cover the vector
-violates one. The objective Σ x\_w − Σ y\_z equals \textbar W\textbar{}
-− \textbar C\textbar.
+≤ 1 + y\_z, one inequality per edge; the December note §2 calls an outer
+vertex outside C omitted and a terminal in C selected, and here x\_w = 1
+is read as an omitted outer vertex and y\_z = 1 as a selected terminal.
+Given a 0/1 vector, put C = \{w : x\_w = 0\} ∪ \{z : y\_z = 1\}. The
+inequality of an outer pair \{a, b\} fails at the vector when a, b ∉ C
+and holds when a or b is in C. The inequality of a support pair \{w, z\}
+fails when w, z ∉ C and holds otherwise. The inequality of a triple \{a,
+b, z\} fails when a, b, z ∉ C and holds otherwise. So when C is a cover
+the vector satisfies every inequality, and when C is not a cover the
+vector violates one. The objective Σ x\_w − Σ y\_z equals
+\textbar W\textbar{} − \textbar C\textbar.
 
 \textbf{Support graph.} The bipartite graph on W ∪ Z whose edges are the
 support pairs. A \textbf{component} is a connected component of it that
@@ -636,12 +638,12 @@ repository.
   in the findings note §5. This note makes no novelty claim; whether the
   restriction list is new is HEURISTIC (findings §5).
 \item
-  The December note (project-internal, not published here) proves
-  W{[}P{]}-completeness in the support deficiency for a different
-  restricted class and cites the August NP-completeness theorem as the
-  earlier result. This note does not use or change it. The August
-  W{[}2{]}-hardness argument is not used; findings §3 records its open
-  status.
+  The
+  \href{https://github.com/mysticflounder/horn-coupling-np-completeness/blob/main/paper/horn-circuit-proof-note-2026-12-20.md}{December
+  note} proves W{[}P{]}-completeness in the support deficiency for a
+  different restricted class. This note does not use or change it. The
+  August W{[}2{]}-hardness argument is not used; findings §3 records its
+  open status.
 \item
   In both constructions each vertex of G contributes one component of
   deficiency 1 and one M-unmatched outer vertex, so the total deficiency

@@ -7,3 +7,7 @@ import ModularSchur.HornIndepMatching
 import ModularSchur.HornIndepThreeVertex
 import ModularSchur.HornIndepPaths
 import ModularSchur.HornIndepAudit
+import ModularSchur.TauProjectedHitting
+import ModularSchur.TauHornFormal
+import ModularSchur.TauHornReduction
+import ModularSchur.TauHornAudit

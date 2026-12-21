@@ -1,6 +1,6 @@
 cff-version: 1.2.0
 message: "If you use this work, please cite it as below."
-title: "Abstract three-axis Horn coupling is NP-complete on occurrence-simple alternating paths"
+title: "Abstract three-axis Horn coupling: NP-completeness on occurrence-simple alternating paths and W[P]-completeness in support deficiency"
 authors:
   - family-names: McKenna
     given-names: Adam
@@ -10,6 +10,8 @@ doi: 10.5281/zenodo.25421232
 keywords:
   - Horn coupling
   - NP-completeness
+  - W[P]-completeness
+  - parameterized complexity
   - Independent Set
   - Lean 4
 type: software
