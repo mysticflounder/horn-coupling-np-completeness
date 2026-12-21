@@ -28,14 +28,14 @@ a record shows the committing assistant, which need not be the author of the tex
   commits name Claude Sonnet 5.5. The referee was one model agent that the assistant which wrote the note
   started, not a human referee; the same agent made all three passes (the second and the third
   when resumed).
-- The W[P] proof note: the seven commits of 2026-12-20 that created it, revised it (after the
-  first, the second and the fourth audit pass, and for the running-time sentence of §1.3) and
-  recorded the audit outcomes in it name Claude Sonnet 5.5.
-- The five audit reports of the W[P] proof note, of 2026-12-20: each was added by one commit of
-  that day, and the five commits name Claude Sonnet 5.5. The referees were model agents that
+- The W[P] proof note: the nine commits of 2026-12-20 that created it, revised it (after the
+  first, the second and the fourth audit pass, for the running-time sentence of §1.3 and for
+  §6) and recorded the audit outcomes in it name Claude Sonnet 5.5.
+- The six audit reports of the W[P] proof note, of 2026-12-20: each was added by one commit of
+  that day, and the six commits name Claude Sonnet 5.5. The referees were model agents that
   the assistant which wrote the note started, not human referees: one agent made the first
   pass, another agent made the second pass and, resumed, the third, and a third agent made the
-  fourth pass and, resumed, the fifth.
+  fourth pass and, resumed, the fifth and the sixth.
 - The W[P] checker and the audit report of the checker: both files are in the one commit of
   2026-12-14 that also created the earlier working document of the source project; it names no
   model, and the report does not state who its referee was.
@@ -102,7 +102,7 @@ W[P]-completeness proof note:
   [.pdf](paper/horn-circuit-proof-note-2026-12-20.pdf) and
   [.tex](paper/horn-circuit-proof-note-2026-12-20.tex)
   (both generated from the Markdown; see Provenance)
-- Audit reports of 2026-12-20, five passes on successive texts of the note:
+- Audit reports of 2026-12-20, six passes on successive texts of the note:
   [first pass](paper/skeptic-horn-circuit-proof-note-2026-12-20.md) (verdict NEEDS WORK, no
   mathematical defect, four findings on wording and labels),
   [second pass](paper/skeptic-horn-circuit-proof-note-2026-12-20-2.md) (NEEDS WORK, one
@@ -113,10 +113,13 @@ W[P]-completeness proof note:
   [fourth pass](paper/skeptic-horn-circuit-proof-note-2026-12-20-4.md) (CERTIFIED for the text
   with SHA-256 `6edf9f68e6d5283092c64847244fb81b2b5136740baf06c4116d35aa0a24b2fe`, which
   replaces one sentence of §1.3 on the running time of the reductions; scoped to that passage)
-  and [fifth pass](paper/skeptic-horn-circuit-proof-note-2026-12-20-5.md) (CERTIFIED for the
+  [fifth pass](paper/skeptic-horn-circuit-proof-note-2026-12-20-5.md) (CERTIFIED for the
   text with SHA-256 `49efe110c281b41268df0d2fad85ff0d30f539ab4e7f584264f74436266bdcfd`; scoped
   to the revised passage and the definition of the weighted circuit satisfiability problem for
-  a nonnegative integer k)
+  a nonnegative integer k) and
+  [sixth pass](paper/skeptic-horn-circuit-proof-note-2026-12-20-6.md) (CERTIFIED for the text
+  with SHA-256 `9077191ca745a09b8fe07fdad5acb28513bfc580d3dcc586b349e956645c6007`; scoped to
+  the one word that §6 changed, "a nonnegative integer k")
 - Finite checker for §7 of the note (the six controls):
   [scripts/check_horn_circuit_reduction.py](scripts/check_horn_circuit_reduction.py)
 - Audit report of 2026-12-14 of that checker:
@@ -245,7 +248,7 @@ Labels, each from the note and its audit reports or from the output of `TauHornA
 
 | Claim | Label |
 |---|---|
-| The theorem (a) and (b): the cost identity and the membership argument of §2, the monotone source problem of §3, the construction of §4 and the exact-gain proposition of §5 | PROVEN (pen-and-paper), relative to the definition of W[P] in §1.3 of the note. Audited on 2026-12-20 by model agents in five passes. The first pass re-derived the lemmas, the proposition and both parts of the theorem, found no mathematical defect, and also tested them on random instances (scope in its report). The first two passes returned NEEDS WORK on wording and labels; the note was revised after each. The third pass certified the text with SHA-256 `b58f871bde846855571b0843bb4840d137c199bfc0585583fb8d2f7b0b34915a`, checking the sentences changed since the second pass and resting on the earlier passes for the rest. The fourth and the fifth pass were scoped to the statement on the running time of the reductions (§1.3) and the passages that it changed; the fifth certified the text with SHA-256 `49efe110c281b41268df0d2fad85ff0d30f539ab4e7f584264f74436266bdcfd` and left one point non-blocking (§6 states the Hitting Set parameter as "an integer k", not "a nonnegative integer k"). The note here differs from that text only in its closing paragraph on the verification status |
+| The theorem (a) and (b): the cost identity and the membership argument of §2, the monotone source problem of §3, the construction of §4 and the exact-gain proposition of §5 | PROVEN (pen-and-paper), relative to the definition of W[P] in §1.3 of the note. Audited on 2026-12-20 by model agents in six passes. The first pass re-derived the lemmas, the proposition and both parts of the theorem, found no mathematical defect, and also tested them on random instances (scope in its report). The first two passes returned NEEDS WORK on wording and labels; the note was revised after each. The third pass certified the text with SHA-256 `b58f871bde846855571b0843bb4840d137c199bfc0585583fb8d2f7b0b34915a`, checking the sentences changed since the second pass and resting on the earlier passes for the rest. The fourth and the fifth pass were scoped to the statement on the running time of the reductions (§1.3) and the passages that it changed; the fifth certified the text with SHA-256 `49efe110c281b41268df0d2fad85ff0d30f539ab4e7f584264f74436266bdcfd` and left one point non-blocking (§6 stated the Hitting Set parameter as "an integer k"). The sixth pass was scoped to the one word that §6 changed for it and certified the text with SHA-256 `9077191ca745a09b8fe07fdad5acb28513bfc580d3dcc586b349e956645c6007`; it leaves two points non-blocking (§6 does not state the empty AND, which arises when the Hitting Set instance has no sets, and the basis cell of the §6 row of the status table omits §4 and §6). The note here differs from that text only in its closing paragraph on the verification status |
 | The reductions between the weight-exactly-k and weight-at-most-k versions of WCS (§1.3); the reduction of Hitting Set to HG (§6) | PROVEN (pen-and-paper). The W[2]-completeness of Hitting Set, cited in §6, is taken from the literature |
 | In `TauHornFormal`: the finite matching-cost identity (`Matching.cost_identity`), the bounded omission propagation (`Matching.closure_subset`, `Matching.stable`, `Matching.accept_of_hits`, `Matching.hits_of_accept`) and the saving criterion in both directions (`Matching.saving_iff`) for abstract Horn rows | PROVEN (Lean), core axioms only: `propext`, `Classical.choice`, `Quot.sound` (`TauHornAudit`) |
 | In `TauHornReduction`, for a finite monotone circuit with unrestricted fan-out and a finite set R of private copies: for g > 0, a hitting set C of the rows with |C| + g ≤ (number of outer vertices) exists if an input set S that satisfies the circuit and has |S| + g ≤ |R| exists, and conversely (`Circuit.saving`); with |R| = k + 1 and g = 1, a hitting set smaller than the number of outer vertices exists if an input set of size at most k satisfies the circuit, and conversely (`Circuit.reduction`) | PROVEN (Lean), core axioms only: `propext`, `Classical.choice`, `Quot.sound` (`TauHornAudit`) |
@@ -313,7 +316,7 @@ circuits only; constants and h=∞ are not tested`.
 
 This repository is assembled from a private working repository. The files below were copied on 2026-12-21 (UTC). The Lean files other than
 `TauProjectedHitting.lean` and `TauHornAudit.lean`, the two checkers, the license and the
-toolchain file are byte-identical to the working copies. The three notes, the ten audit
+toolchain file are byte-identical to the working copies. The three notes, the eleven audit
 reports and the build record differ from the working copies only in link targets, in paths
 and in the sentences listed here. Relative links (also those inside quotations of the notes in the audit reports)
 are retargeted to this repository. Links to project-internal documents (not published
@@ -368,18 +371,19 @@ SHA-256 values of the notes and the audit reports:
   (`293136d97c2eccf640f7ba273c927743ad6691de3c5158ad2876fce02a7c3fb0`), which is the SHA-256 of the script here, and the build record pins the
   SHA-256 values of the five `HornIndep` Lean files, which the assembly checks against the
   files here.
-- Six texts of the W[P] proof note matter. Reports one to four pin the texts with SHA-256
+- Seven texts of the W[P] proof note matter. Reports one to five pin the texts with SHA-256
   `aec2306ba86f88ccd623eba8b4a49955a372dc8c752c70cefdec3eb3a0c6776f`,
   `58e146ff74fecbf4b50422dd65f868091a86496bd1df672eedcb6ec884e6e7ae`,
-  `b58f871bde846855571b0843bb4840d137c199bfc0585583fb8d2f7b0b34915a` and
-  `6edf9f68e6d5283092c64847244fb81b2b5136740baf06c4116d35aa0a24b2fe` (the third and the fourth certify theirs), and the fifth report
-  certifies `49efe110c281b41268df0d2fad85ff0d30f539ab4e7f584264f74436266bdcfd`. The working copy has SHA-256
-  `341c0d9ea855270a2525d57b0017bf356b4cacd021165b50b5b55006e1081cce` (the third column of its row below). It differs from the fifth text
+  `b58f871bde846855571b0843bb4840d137c199bfc0585583fb8d2f7b0b34915a`,
+  `6edf9f68e6d5283092c64847244fb81b2b5136740baf06c4116d35aa0a24b2fe` and
+  `49efe110c281b41268df0d2fad85ff0d30f539ab4e7f584264f74436266bdcfd` (the third, the fourth and the fifth certify theirs), and the sixth
+  report certifies `9077191ca745a09b8fe07fdad5acb28513bfc580d3dcc586b349e956645c6007`. The working copy has SHA-256
+  `f7e3933cccd8a9329e403b8bd12ac48dfa033a01953af249d807f10fac1371b7` (the third column of its row below). It differs from the sixth text
   only in the closing paragraph on the verification status, which records the outcome of
   the audit; the assembly checks this by putting the earlier placeholder paragraph back and
   hashing the result. That paragraph is longer than the placeholder, so the line numbers of
-  the fifth report are too small for the lines after it (the list of references). The line
-  numbers and quotations of reports one to four fit the texts that they pin, which differ
+  the sixth report are too small for the lines after it (the list of references). The line
+  numbers and quotations of reports one to five fit the texts that they pin, which differ
   from the working copy in the revisions made after each pass.
 - The audit report of the checker pins the SHA-256 of the checker (`0cd1ae34f7dea6d3f148fac200a9247b04c253dd0a6d98f93ec4a42df0b0e608`), which is the SHA-256 of the script here.
 
@@ -405,19 +409,20 @@ SHA-256 values of the notes and the audit reports:
 | `paper/skeptic-horn-np-complete-proof-note-2026-12-20-2.md` | links and paths rewritten | `adc1350fad566dc5…` | `f53d3b39eb6bd575…` |
 | `paper/skeptic-horn-np-complete-proof-note-2026-12-20-3.md` | links and paths rewritten | `fc567712dfcf3e6e…` | `921145fc9761ed71…` |
 | `paper/horn-np-lean-build-2026-12-20.md` | identical | `7907617fec4a7d63…` | `7907617fec4a7d63…` |
-| `paper/horn-circuit-proof-note-2026-12-20.md` | links and paths rewritten | `341c0d9ea855270a…` | `d4cd61f4b34b1d0f…` |
+| `paper/horn-circuit-proof-note-2026-12-20.md` | links and paths rewritten | `f7e3933cccd8a932…` | `be63ced077cc6f5d…` |
 | `paper/skeptic-horn-circuit-proof-note-2026-12-20.md` | links and paths rewritten | `2a85cde0526a2bc4…` | `f58f6ec15d4090d2…` |
 | `paper/skeptic-horn-circuit-proof-note-2026-12-20-2.md` | links and paths rewritten | `bdc4b95466084ec4…` | `061d9c35fe467b93…` |
 | `paper/skeptic-horn-circuit-proof-note-2026-12-20-3.md` | links and paths rewritten | `eb7e7dfd25ad641a…` | `d0fd485b8e17fab9…` |
 | `paper/skeptic-horn-circuit-proof-note-2026-12-20-4.md` | links and paths rewritten | `6e734d4e234b0068…` | `eab42d4841470d66…` |
 | `paper/skeptic-horn-circuit-proof-note-2026-12-20-5.md` | links and paths rewritten | `67fc007c0668e691…` | `8a0953328ead5ae0…` |
+| `paper/skeptic-horn-circuit-proof-note-2026-12-20-6.md` | links and paths rewritten | `4548b4982cb6dbf6…` | `5e3de106ff875d3d…` |
 | `paper/skeptic-horn-circuit-checker-2026-12-14.md` | links and paths rewritten | `7bbfeb8ac1bf81ce…` | `035a88a78aaeb4e6…` |
 | `paper/horn-np-complete-2026-12-18.tex` | generated from the note | — | `95b200a5c5e8d7af…` |
 | `paper/horn-np-complete-2026-12-18.pdf` | generated from the note | — | `e40339a3bda07c05…` |
 | `paper/horn-np-complete-proof-note-2026-12-20.tex` | generated from the note | — | `92e10bc9dfe123e7…` |
 | `paper/horn-np-complete-proof-note-2026-12-20.pdf` | generated from the note | — | `92c9c92f897ce535…` |
-| `paper/horn-circuit-proof-note-2026-12-20.tex` | generated from the note | — | `d20d1c1f8730b917…` |
-| `paper/horn-circuit-proof-note-2026-12-20.pdf` | generated from the note | — | `2e04a063bc760d7c…` |
+| `paper/horn-circuit-proof-note-2026-12-20.tex` | generated from the note | — | `07efdabed8de4e47…` |
+| `paper/horn-circuit-proof-note-2026-12-20.pdf` | generated from the note | — | `48cb692913947cc8…` |
 
 ## License
 

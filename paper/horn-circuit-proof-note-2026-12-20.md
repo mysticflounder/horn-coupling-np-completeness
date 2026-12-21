@@ -513,7 +513,7 @@ reduction, which proves hardness; together with (a) this proves completeness. �
 
 ## 6. A special case: Hitting Set
 
-Let a Hitting Set instance be given by sets E₁, …, E_m ⊆ {1, …, n} and an integer k.
+Let a Hitting Set instance be given by sets E₁, …, E_m ⊆ {1, …, n} and a nonnegative integer k.
 Let C be the monotone circuit that is the AND over ℓ of the OR over j ∈ E_ℓ of the
 input j; an empty OR is the constant 0, and the long ANDs and ORs are split into binary
 gates as in Lemma 5. Then h(C) is the least size of a hitting set, or
@@ -576,11 +576,12 @@ in W[P] and the W[P]-hardness rest on the pen-and-paper proof.
 
 Verification status. This note is a rewrite of the working document
 `horn-circuit-2026-12-14.md` (project-internal, not published here). It was audited on 2026-12-20 in
-five passes ([first](skeptic-horn-circuit-proof-note-2026-12-20.md),
+six passes ([first](skeptic-horn-circuit-proof-note-2026-12-20.md),
 [second](skeptic-horn-circuit-proof-note-2026-12-20-2.md),
 [third](skeptic-horn-circuit-proof-note-2026-12-20-3.md),
 [fourth](skeptic-horn-circuit-proof-note-2026-12-20-4.md),
-[fifth](skeptic-horn-circuit-proof-note-2026-12-20-5.md)). The first pass re-derived the
+[fifth](skeptic-horn-circuit-proof-note-2026-12-20-5.md),
+[sixth](skeptic-horn-circuit-proof-note-2026-12-20-6.md)). The first pass re-derived the
 lemmas, the Proposition and Theorem (a) and (b) and found no mathematical defect; its
 findings and those of the second pass concerned wording and labels and were addressed
 in the note. The third pass certified the text with SHA-256
@@ -589,10 +590,16 @@ fifth pass were scoped to the passage of §1.3 on running times, which was rewri
 third pass, and to the status-table row and the definition of WCS (a nonnegative integer k)
 that changed with it. The fourth pass certified the text with SHA-256
 `6edf9f68e6d5283092c64847244fb81b2b5136740baf06c4116d35aa0a24b2fe`; its observations led
-to the present wording. The fifth pass certified the text with SHA-256
+to the wording of that passage. The fifth pass certified the text with SHA-256
 `49efe110c281b41268df0d2fad85ff0d30f539ab4e7f584264f74436266bdcfd`, with the non-blocking
-observation that §6 still speaks of an integer k for Hitting Set. The present text differs
-from that text only in this paragraph. The audits compared the description of the
+observation that §6 still spoke of an integer k for Hitting Set. The sixth pass was scoped to
+the one word that §6 changed for this (a nonnegative integer k) and the statements that depend
+on it; it certified the text with SHA-256
+`9077191ca745a09b8fe07fdad5acb28513bfc580d3dcc586b349e956645c6007` and leaves two points that
+it marks non-blocking: §6 states the empty OR as the constant 0 and does not state the empty
+AND (the constant 1, which arises when the Hitting Set instance has no sets), and the basis
+cell of the §6 row of the status table in §8 omits §4 and §6. The present text differs from
+that text only in this paragraph. The audits compared the description of the
 Lean files and of the checker with their sources, and they ran no Lean build; the axiom
 statement of §7 rests on `TauHornAudit.lean`. The earlier audits of the working document
 (2026-12-14 and 2026-12-19) do not cover this text.
